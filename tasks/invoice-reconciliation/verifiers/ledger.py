@@ -5,11 +5,13 @@ student's arithmetic (submissions/invoice-reconciliation/verifier/rules.py), run
 import csv
 import json
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from itertools import zip_longest
 from pathlib import Path
 from types import SimpleNamespace
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
+ANSWER_BLOCK = re.compile(r"<answer>.*?</answer>", re.S)
 
 
 def arithmetic(invoices, payments):
@@ -28,11 +30,21 @@ def arithmetic(invoices, payments):
 
 
 def cents(text):
-    return int(Decimal(text) * 100)
+    try:
+        amount = Decimal(text)
+    except (InvalidOperation, TypeError) as error:
+        raise ValueError(f"invalid dollar amount {text!r}") from error
+    if not amount.is_finite():
+        raise ValueError(f"dollar amount {text!r} is not finite")
+    numerator, denominator = amount.as_integer_ratio()
+    total, remainder = divmod(numerator * 100, denominator)
+    if remainder:
+        raise ValueError(f"dollar amount {text!r} includes a fraction of a cent")
+    return total
 
 
 def read(case, name):
-    with open(FILES / case / name, newline="", encoding="utf-8") as handle:
+    with open(FILES / case / name, newline="", encoding="utf-8-sig") as handle:
         return list(csv.DictReader(handle))
 
 
@@ -49,26 +61,45 @@ def answer(case):
 
 
 def answer_lines(run):
-    """The nonblank lines of the last <answer> ... </answer> block of the final reply, stripped; None if there is none."""
+    """The whitespace-normalized rows of the last answer block in the final reply, or None if it is missing."""
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
-    blocks = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
-    return [line.strip() for line in blocks[-1].splitlines() if line.strip()] if blocks else None
+    if not replies:
+        return None
+
+    reply = "\n".join(replies[-1].splitlines())
+    blocks = list(ANSWER_BLOCK.finditer(reply))
+    if not blocks:
+        return None
+
+    block = blocks[-1]
+    before = reply[:block.start()].rpartition("\n")[2]
+    after = reply[block.end():].partition("\n")[0]
+    lines = (before + block[0] + after).splitlines()
+    if lines[0].strip() != "<answer>" or lines[-1].strip() != "</answer>":
+        return None
+    return [" ".join(line.split()) for line in lines[1:-1] if line.strip()]
 
 
 def check_answer(run, case):
     """Whether the answer's lines are exactly every invoice's balance, in invoices.csv's order."""
-    lines = answer_lines(run)
-    if lines is None:
-        return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    want = answer(case)
-    got = [" ".join(line.split()) for line in lines]
-    extra = [line for line in got if line not in want]
-    if extra:
-        return {"correct": False, "reason": f"the answer has {extra[0]!r}, which is not a balance; the answer is {want!r}"}
-    missing = [line for line in want if line not in got]
-    if missing:
-        return {"correct": False, "reason": f"the answer misses {missing[0]!r}; the answer is {want!r}"}
-    if got != want:
-        return {"correct": False, "reason": f"the lines are not each once in invoices.csv's order: {got!r}"}
-    return {"correct": True, "reason": f"the answer is exactly {want!r}"}
+    try:
+        actual = answer_lines(run)
+    except FileNotFoundError:
+        return {"correct": False, "reason": "the run is missing transcript.json"}
+    except json.JSONDecodeError:
+        return {"correct": False, "reason": "the run's transcript.json is malformed"}
+    if actual is None:
+        return {"correct": False, "reason": "the final reply has no complete answer block with standalone tags as its last block"}
+
+    for number, (got, want) in enumerate(zip_longest(actual, answer(case)), start=1):
+        if got == want:
+            continue
+        if got is None:
+            reason = f"answer line {number} is missing. Expected {want!r}"
+        elif want is None:
+            reason = f"answer line {number} is extra and contains {got!r}"
+        else:
+            reason = f"answer line {number} is {got!r}. Expected {want!r}"
+        return {"correct": False, "reason": reason}
+    return {"correct": True, "reason": "each invoice has the correct balance in invoice export order"}

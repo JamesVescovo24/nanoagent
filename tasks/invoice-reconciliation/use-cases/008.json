@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you give me the opening balance for each invoice in our first billing batch? The exports are attached. We haven't started collecting for this batch yet.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "invoices.csv": "use-cases/files/008/invoices.csv",
+    "payments.csv": "use-cases/files/008/payments.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "These are the print shop's invoice and payment exports. A customer asked whether their small follow-up payment cleared the bill, so I'd like to see the remaining balance on every invoice in this batch.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "invoices.csv": "use-cases/files/009/invoices.csv",
+    "payments.csv": "use-cases/files/009/payments.csv"
+  }
+}

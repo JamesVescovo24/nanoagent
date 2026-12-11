@@ -1,0 +1,8 @@
+{
+  "prompt": "We sent invoices for the summer catering bookings after applying the deposits. The billing exports are attached. I need to know where each invoice stands before I contact the organizers.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "invoices.csv": "use-cases/files/010/invoices.csv",
+    "payments.csv": "use-cases/files/010/payments.csv"
+  }
+}

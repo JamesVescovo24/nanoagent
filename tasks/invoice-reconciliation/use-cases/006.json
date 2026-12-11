@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm getting statements ready for our property maintenance clients. A few of the receipts came in under the management company's name. I've attached the billing exports and need the balance on each invoice before I send the statements.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "invoices.csv": "use-cases/files/006/invoices.csv",
+    "payments.csv": "use-cases/files/006/payments.csv"
+  }
+}

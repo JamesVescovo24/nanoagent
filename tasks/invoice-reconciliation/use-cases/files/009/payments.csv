@@ -1,0 +1,10 @@
+Date,Invoice,Customer,Method,Amount
+2026-05-07,PR-641,Briar Lane Dance,ACH,127.71
+2026-05-08,PR-642,Sparrow Books,ACH,214.34
+2026-05-11,PR-643,Cedar Run Pediatrics,Check,96.71
+2026-05-12,PR-644,Parkview Pottery,Card,70.00
+2026-05-13,PR-645,Goodwin Family Dentistry,Card,84.15
+2026-05-14,PR-646,Harvest Moon Cafe,ACH,120.23
+2026-05-15,PR-641,Briar Lane Dance,Card,0.29
+2026-05-18,PR-644,Parkview Pottery,Card,6.80
+2026-05-19,PR-646,Harvest Moon Cafe,Card,150.31

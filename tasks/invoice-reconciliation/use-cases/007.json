@@ -1,0 +1,8 @@
+{
+  "prompt": "The events desk just sent me these invoice and card payment exports. Please reconcile them so I can give the coordinators the balance for each booking invoice.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "invoices.csv": "use-cases/files/007/invoices.csv",
+    "payments.csv": "use-cases/files/007/payments.csv"
+  }
+}

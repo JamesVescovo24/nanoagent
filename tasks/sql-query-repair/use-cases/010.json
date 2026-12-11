@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm using this report to inventory the Account and Billing area of our help center. It picks up articles one section down, but everything under Invoice Copies is missing. Could you fix the attached query so it includes articles filed directly under the top-level Account and Billing section and anywhere below it? Keep the article_id and title columns for the export. I've included a copy of the help center database.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "help_center.db": "use-cases/files/010/help_center.db",
+    "section_articles.sql": "use-cases/files/010/section_articles.sql"
+  }
+}

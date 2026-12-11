@@ -1,0 +1,8 @@
+{
+  "prompt": "Houston just reopened the stock dashboard ticket. Their count correction went through, but the dashboard still shows the old quantity. The inventory backup and the dashboard query are attached. Can you fix the query so it shows the most recent recorded count for each SKU at each warehouse? If the count times match, the count with the higher revision wins. The dashboard expects sku, warehouse and units_on_hand, using the warehouse code for warehouse.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "inventory.db": "use-cases/files/008/inventory.db",
+    "current_stock.sql": "use-cases/files/008/current_stock.sql"
+  }
+}

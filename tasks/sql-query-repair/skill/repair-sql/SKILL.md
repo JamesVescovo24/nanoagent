@@ -16,19 +16,19 @@ the report should show and which columns it has. Fix the query.
   more than once.
 - Run your query on the copy (Python's `sqlite3` works) and check its rows against what the report should show,
   worked out by hand from the data.
+- If the report takes one row from each group, follow its tie-break rule even when the main sort value is the same.
 - The query must be right for any data in this schema, not only for the copy: the report's rules, not the rows you
   see, decide it. It is checked on other databases with the same schema.
 
-## The query
-
-- One read-only `SELECT` statement.
-- Exactly the columns the person names, in that order, named with `AS` aliases.
-- Exactly the rows the report should have; row order does not matter.
-
 ## Output format
 
-Explain briefly what was wrong, then end your reply with `<answer>` on a line of its own, the repaired query (one or
-more lines, no code fence), then `</answer>` on a line of its own:
+Put the repaired query in an answer block in your final reply. Put `<answer>` and `</answer>` each on a line of its own,
+with just the query between them and no code fence. You can briefly explain the repair outside the block.
+
+Give one read-only `SELECT` statement. It can start with a SQL comment or a `WITH` clause. Return exactly the named
+columns in the requested order and the rows the report calls for. Use aliases where needed to give columns their
+requested names. Row order is free. Use the attached data and the report's rules, with explicit inputs for any date
+arithmetic. The query must run without extensions, randomness, or the machine's current time or time zone.
 
 ```
 <answer>

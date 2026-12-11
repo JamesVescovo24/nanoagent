@@ -1,0 +1,8 @@
+{
+  "prompt": "The depot scorecard is giving me nothing but zeros and hundreds for on-time delivery. Could you fix the attached query using this dispatch snapshot? Count only completed deliveries, and count a drop-off at exactly the promised time as on time. Leave depots with no completed deliveries out. The dashboard reads depot and on_time_pct, with the percentage rounded to the nearest whole number and halves rounded up.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "dispatch.db": "use-cases/files/007/dispatch.db",
+    "on_time_rate.sql": "use-cases/files/007/on_time_rate.sql"
+  }
+}

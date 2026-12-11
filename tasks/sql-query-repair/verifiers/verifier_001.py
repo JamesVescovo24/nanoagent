@@ -9,4 +9,4 @@ EXPECTED = solution(REPORT)  # one right query, built from the report's terms
 
 
 def check(run):
-    return check_answer(run, REPORT, SEED)
+    return check_answer(run, REPORT, SEED, "001")

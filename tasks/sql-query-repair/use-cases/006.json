@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you fix the query for the collections handoff? The report came back blank after we imported some bank transfers that haven't been matched to invoices yet. It should show every invoice with no posted receipt matched to it, even if there's a pending receipt. The report needs invoice_number and customer_name. I attached the query and a copy of the receivables database.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "receivables.db": "use-cases/files/006/receivables.db",
+    "invoices_without_receipts.sql": "use-cases/files/006/invoices_without_receipts.sql"
+  }
+}

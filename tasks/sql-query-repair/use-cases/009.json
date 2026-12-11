@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you fix the attached cashbook query for September 1 through 7, 2026? I need day in the attached export's date format and closing_cents for every day, including days with no activity. Each balance includes all postings through that day's close, even ones from before September 1.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "cashbook.db": "use-cases/files/009/cashbook.db",
+    "daily_balance.sql": "use-cases/files/009/daily_balance.sql"
+  }
+}

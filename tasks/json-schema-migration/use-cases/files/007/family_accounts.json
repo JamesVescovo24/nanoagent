@@ -1,0 +1,5 @@
+[
+  {"id": "000871", "full_name": "Natalie  Park", "email": " PARK.FAMILY@EXAMPLE.ORG ", "active": "Yes", "zip": "98107", "country": "US"},
+  {"id": 872, "full_name": "Evelyn Park", "email": "park.family@example.org", "active": "false", "zip": "98107", "country": "us"},
+  {"id": "000873", "full_name": "Marcus J. Lewis", "email": "marcus.lewis@example.org", "active": "1", "zip": "98103", "country": "US"}
+]

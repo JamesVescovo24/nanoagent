@@ -1,0 +1,7 @@
+{
+  "prompt": "The claims worker came back online with a backlog. From the attached log, where do claim-attachment-index, export-claim-summary and render-adjuster-packets stand?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "scheduler.log": "use-cases/files/008/scheduler.log"
+  }
+}

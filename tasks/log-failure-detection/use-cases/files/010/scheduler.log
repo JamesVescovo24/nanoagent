@@ -1,0 +1,8 @@
+2025-08-08T17:57:19Z worker-map refresh-campus-map: uploaded map tile index to distribution storage
+2025-08-08T17:57:20Z seq=3786 job=refresh-campus-map SUCCESS
+2025-08-08T17:58:00Z seq=3787 job=export-course-search-backfill QUEUED
+2025-08-08T17:58:05Z seq=3788 job=export-course-search-backfill START
+2025-08-08T17:59:11Z worker-search export-course-search-backfill: legacy alias collision in archive index
+2025-08-08T17:59:12Z seq=3789 job=export-course-search-backfill ERROR
+2025-08-08T17:59:19Z scheduler: export-course-search still awaiting index reservation
+2025-08-08T17:59:25Z worker-map heartbeat

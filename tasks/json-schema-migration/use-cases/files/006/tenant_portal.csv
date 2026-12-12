@@ -1,0 +1,5 @@
+id,full_name,email,active,zip,country
+4518," Lucía de la
+Cruz ", LUCIA.CRuz@example.org , YES ,01002,us
+4521,"Henry ""Hank"" Price",henry.price@example.org,true,01003,US
+4520,"Okafor, Ada",ADA.OKAFOR@example.org,No,01005,us

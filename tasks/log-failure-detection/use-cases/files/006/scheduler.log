@@ -1,0 +1,9 @@
+2025-11-01T00:03:32Z seq=1439 job=warehouse-receipts START
+2025-11-01T00:08:44Z worker-ingest warehouse-receipts: committed all 1,820 receipts after recovering checkpoint
+2025-11-01T00:08:44Z seq=1442 job=warehouse-receipts SUCCESS
+2025-11-01T00:03:58Z worker-alloc allocation-run: clearance received for south dock
+2025-11-01T00:09:13Z worker-alloc allocation-run: south dock reserving stock
+2025-11-01T00:05:00Z seq=1440 job=publish-dock-metrics QUEUED
+2025-11-01T00:05:03Z seq=1441 job=publish-dock-metrics START
+2025-11-01T00:09:40Z seq=1443 job=publish-dock-metrics SUCCESS
+2025-11-01T00:11:00Z worker-alloc heartbeat

@@ -1,0 +1,7 @@
+{
+  "prompt": "Support sent over this spreadsheet export for the Montréal rollout. I need the attached profiles converted to users_v2.json for our loader.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "montreal_support_export.csv": "use-cases/files/010/montreal_support_export.csv"
+  }
+}

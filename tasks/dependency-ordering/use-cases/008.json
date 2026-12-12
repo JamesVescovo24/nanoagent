@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm updating the docs deployment runbook. What order should I put the jobs from the Publish docs site workflow in?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".github/workflows/site.yml": "use-cases/files/008/.github/workflows/site.yml",
+    ".github/workflows/site-build.yml": "use-cases/files/008/.github/workflows/site-build.yml"
+  }
+}

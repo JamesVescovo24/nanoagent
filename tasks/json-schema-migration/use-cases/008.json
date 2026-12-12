@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the signup replay from the old loyalty service. I'd like to backfill those accounts in v2. Can you send me the users_v2.json import file?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "loyalty_signup_replay.jsonl": "use-cases/files/008/loyalty_signup_replay.jsonl"
+  }
+}

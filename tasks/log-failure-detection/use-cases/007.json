@@ -1,0 +1,7 @@
+{
+  "prompt": "The pricing channel got both a failure alert and a recovery alert after the rate change. Can you check rebuild-rate-card, push-rate-card and price-probe in the scheduler log and tell me where things landed?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "scheduler.log": "use-cases/files/007/scheduler.log"
+  }
+}

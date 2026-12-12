@@ -38,13 +38,16 @@ def _convert(user):
 def read_legacy(path):
     """The records of a legacy export: a CSV with a header row, a JSON array, or JSON Lines; every value as
     written, the id as a whole number."""
-    text = path.read_text(encoding="utf-8")
-    if path.suffix == ".csv":
-        rows = list(csv.DictReader(text.splitlines()))
-    elif path.suffix == ".jsonl":
-        rows = [json.loads(line) for line in text.splitlines() if line.strip()]
-    else:
-        rows = json.loads(text)
+    encoding = "utf-8-sig" if path.suffix == ".csv" else "utf-8"
+    with path.open(encoding=encoding, newline="") as source:
+        if path.suffix == ".csv":
+            rows = list(csv.DictReader(source))
+        elif path.suffix == ".jsonl":
+            rows = [json.loads(line) for line in source if line.strip()]
+        elif path.suffix == ".json":
+            rows = json.load(source)
+        else:
+            raise ValueError(f"unsupported legacy export format: {path.suffix}")
     return [LegacyUser(int(row["id"]), row["full_name"], row["email"], row["active"], row["zip"], row["country"])
             for row in rows]
 
@@ -55,14 +58,23 @@ def expected(case, name):
     return {"users_v2.json": json.dumps(records, indent=2, ensure_ascii=False) + "\n"}
 
 
+def unique_keys(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate key {key!r}")
+        record[key] = value
+    return record
+
+
 def check_file(run, expected_files):
     """users_v2.json must parse as JSON and equal EXPECTED's records exactly: order, keys, values and types."""
     path = Path(run) / "workspace/users_v2.json"
     if not path.is_file():
         return {"correct": False, "reason": "users_v2.json is missing from the working folder"}
     try:
-        got = json.loads(path.read_text(encoding="utf-8"))
-    except (ValueError, UnicodeDecodeError) as error:
+        got = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    except ValueError as error:
         return {"correct": False, "reason": f"users_v2.json is not valid JSON: {error}"}
     want = json.loads(expected_files["users_v2.json"])
     if not isinstance(got, list) or len(got) != len(want):

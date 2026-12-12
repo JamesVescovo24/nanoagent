@@ -1,0 +1,9 @@
+{
+  "prompt": "Could you check the warehouse jobs from the midnight cutover? I need to know where warehouse-receipts, allocation-run, carrier-labels and stock-ledger-snapshot ended up before I hand over to dispatch. I've attached the three log files from the cutover window.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "scheduler.log": "use-cases/files/006/scheduler.log",
+    "scheduler.log.1": "use-cases/files/006/scheduler.log.1",
+    "scheduler.log.2": "use-cases/files/006/scheduler.log.2"
+  }
+}

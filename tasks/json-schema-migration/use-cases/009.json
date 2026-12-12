@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you convert the pilot tenant's legacy export to users_v2.json for the import rehearsal?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "pilot_tenant.csv": "use-cases/files/009/pilot_tenant.csv"
+  }
+}

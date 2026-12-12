@@ -1,0 +1,57 @@
+name: Feature flag smoke tests
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify-enabled:
+    name: Verify the new checkout
+    runs-on: ubuntu-latest
+    needs: on
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags smoke canary
+
+  off:
+    name: Disable the new checkout for the control tenant
+    runs-on: ubuntu-latest
+    needs: seed-control
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags set control checkout-v2 false
+
+  seed-canary:
+    runs-on: ubuntu-latest
+    needs: []
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags seed canary
+
+  verify-disabled:
+    name: Verify the original checkout
+    runs-on: ubuntu-latest
+    needs: [off]
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags smoke control
+
+  validate-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags validate config/flags.yml
+
+  seed-control:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags seed control
+
+  on:
+    name: Enable the new checkout for the canary tenant
+    runs-on: ubuntu-latest
+    needs:
+      - seed-canary
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/flags set canary checkout-v2 true

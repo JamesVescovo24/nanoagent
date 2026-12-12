@@ -1,0 +1,7 @@
+{
+  "prompt": "The housing office pulled this export from the old tenant portal for the cutover. Some of the names came straight off paper forms. Could you migrate it and leave users_v2.json for me?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "tenant_portal.csv": "use-cases/files/006/tenant_portal.csv"
+  }
+}

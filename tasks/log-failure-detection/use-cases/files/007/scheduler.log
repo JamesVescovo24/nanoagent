@@ -1,0 +1,20 @@
+2025-09-12T09:16:00Z seq=91 job=rebuild-rate-card QUEUED
+2025-09-12T09:16:00Z seq=92 job=refresh-tax-regions QUEUED
+2025-09-12T09:16:05Z seq=93 job=rebuild-rate-card START
+2025-09-12T09:17:18Z worker-rate rebuild-rate-card: cache write timed out for rate pack east-retail
+2025-09-12T09:17:24Z worker-rate rebuild-rate-card: verified saved rate pack after reconnect
+2025-09-12T09:17:24Z seq=100 job=rebuild-rate-card SUCCESS
+2025-09-12T09:17:24Z seq=101 job=push-rate-card QUEUED
+2025-09-12T09:17:25Z seq=103 job=push-rate-card START
+2025-09-12T09:18:02Z worker-rate push-rate-card: received confirmation from 2 of 4 storefronts
+2025-09-12T09:16:06Z seq=94 job=refresh-tax-regions START
+2025-09-12T09:16:37Z seq=95 job=refresh-tax-regions SUCCESS
+2025-09-12T09:16:40Z seq=96 job=price-probe QUEUED
+2025-09-12T09:16:41Z seq=97 job=price-probe START
+2025-09-12T09:17:07Z seq=98 job=price-probe SUCCESS
+2025-09-12T09:17:24Z seq=99 job=rebuild-rate-card ERROR
+2025-09-12T09:17:24Z scheduler-alerts: queued incident notification for failed cache write
+2025-09-12T09:17:24Z seq=102 job=refresh-pricing-dashboards QUEUED
+2025-09-12T09:17:27Z seq=104 job=refresh-pricing-dashboards START
+2025-09-12T09:18:03Z seq=105 job=refresh-pricing-dashboards SUCCESS
+2025-09-12T09:18:14Z scheduler-alerts: delivered rebuild-rate-card recovery notification

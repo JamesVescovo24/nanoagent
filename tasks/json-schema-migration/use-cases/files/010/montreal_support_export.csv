@@ -1,0 +1,4 @@
+﻿email,country,full_name,zip,active,id
+ ÉMILIE.GAGNON@example.org , ca ,"Émilie  Gagnon","  H2X  1Y4  ",1,3155
+sophie.dupre@example.org,CA,Sophie Dupré,H3B 2Y5,pending,3162
+kevin.morales@example.org,ca,Kevin Morales,H2L 4S8, YES ,3158

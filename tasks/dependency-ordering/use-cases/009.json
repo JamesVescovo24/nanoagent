@@ -1,0 +1,7 @@
+{
+  "prompt": "Our release runner is down to one slot this week. Could you give me a job order for the Python wheel release so I can stagger the work?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".github/workflows/wheels.yml": "use-cases/files/009/.github/workflows/wheels.yml"
+  }
+}

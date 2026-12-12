@@ -1,0 +1,7 @@
+{
+  "prompt": "I combined the swim school's family accounts from our two old registration systems. Can you get the attached export into users_v2.json before we open lesson registration?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "family_accounts.json": "use-cases/files/007/family_accounts.json"
+  }
+}

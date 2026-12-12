@@ -1,0 +1,8 @@
+{
+  "prompt": "Quick check for the catalog handoff. I've got the end of the scheduler log in the two attachments. Where do things stand with publish-course-catalog, export-course-search and refresh-campus-map?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "scheduler.log": "use-cases/files/010/scheduler.log",
+    "scheduler.log.1": "use-cases/files/010/scheduler.log.1"
+  }
+}

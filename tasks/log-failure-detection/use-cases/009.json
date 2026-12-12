@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you look through the settlement scheduler log before I page payments? I'm checking post-payouts, refresh-balances, notify-merchants and fetch-settlement-files.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "scheduler.log": "use-cases/files/009/scheduler.log"
+  }
+}

@@ -1,0 +1,19 @@
+2025-11-28T05:00:00Z seq=3070 job=fetch-settlement-files QUEUED
+2025-11-28T05:00:00Z seq=3071 job=post-payouts QUEUED
+2025-11-28T05:00:00Z seq=3072 job=refresh-balances QUEUED
+2025-11-28T05:00:03Z seq=3073 job=fetch-settlement-files START
+2025-11-28T05:02:30Z worker-files fetch-settlement-files: two processor reports received
+2025-11-28T05:02:31Z seq=3074 job=fetch-settlement-files SUCCESS
+2025-11-28T05:02:36Z seq=3076 job=refresh-balances START
+2025-11-28T05:03:29Z worker-balances refresh-balances: wrote checkpoint, starting merchant ledgers
+2025-11-28T05:05:02Z worker-balances refresh-balances: ERROR reading merchant metadata, retrying record
+2025-11-28T05:05:06Z worker-balances refresh-balances: merchant metadata read on retry
+2025-11-28T05:02:35Z seq=3075 job=post-payouts START
+2025-11-28T05:04:50Z worker-payments post-payouts: processor refused the batch during its maintenance window
+2025-11-28T05:04:50Z seq=3077 job=post-payouts ERROR
+2025-11-28T05:09:50Z seq=3080 job=post-payouts QUEUED
+2025-11-28T05:09:50Z scheduler: post-payouts waiting for the processor's maintenance window to close
+2025-11-28T05:10:01Z scheduler: notify-merchants registration held until the payout job clears
+2025-11-28T05:04:58Z seq=3078 job=flush-fx-cache START
+2025-11-28T05:07:40Z seq=3079 job=flush-fx-cache SUCCESS
+2025-11-28T05:13:00Z worker-balances heartbeat

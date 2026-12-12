@@ -1,0 +1,7 @@
+{
+  "prompt": "I split the translation checks into separate jobs and GitHub now refuses to start the localization workflow. Is there an order I can use to run the jobs manually?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".github/workflows/localization.yml": "use-cases/files/006/.github/workflows/localization.yml"
+  }
+}

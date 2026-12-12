@@ -1,0 +1,56 @@
+name: Preview
+
+on: [pull_request, workflow_dispatch]
+
+jobs:
+  remove-preview:
+    runs-on: ubuntu-latest
+    needs: [open-preview, smoke-preview, audit-preview]
+    if: always() && needs.open-preview.result == 'success'
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/preview close "$PREVIEW_URL"
+        env:
+          PREVIEW_URL: ${{ needs.open-preview.outputs.url }}
+
+  smoke-preview:
+    runs-on: ubuntu-latest
+    needs: open-preview
+    steps:
+      - run: curl -fsS "$PREVIEW_URL/health"
+        env:
+          PREVIEW_URL: ${{ needs.open-preview.outputs.url }}
+
+  open-preview:
+    runs-on: ubuntu-latest
+    needs: build-preview
+    if: github.event_name == 'pull_request'
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview-site
+          path: dist
+      - id: deploy
+        run: echo "url=$(./scripts/preview open dist)" >> "$GITHUB_OUTPUT"
+
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-site
+          path: dist
+
+  audit-preview:
+    runs-on: ubuntu-latest
+    needs: open-preview
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run audit:preview -- "$PREVIEW_URL"
+        env:
+          PREVIEW_URL: ${{ needs.open-preview.outputs.url }}

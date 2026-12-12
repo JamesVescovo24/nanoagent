@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you put the preview workflow's jobs in order for the recovery runbook? We need a checklist for getting a preview up and tearing it down by hand.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".github/workflows/preview.yml": "use-cases/files/007/.github/workflows/preview.yml"
+  }
+}

@@ -1,0 +1,32 @@
+name: Localization
+
+on:
+  pull_request:
+    paths: ['locales/**', 'scripts/i18n/**']
+
+jobs:
+  catalog-lint:
+    runs-on: ubuntu-latest
+    needs: [catalog-export, catalog-lint]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/i18n/lint_messages.py
+
+  catalog-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/i18n/export_catalog.py
+
+  catalog-build:
+    runs-on: ubuntu-latest
+    needs: catalog-lint
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/i18n/build_catalog.py
+
+  verify-translators:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/i18n/check_translator_credits.py

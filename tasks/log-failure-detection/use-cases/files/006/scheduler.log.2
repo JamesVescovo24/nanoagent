@@ -1,0 +1,18 @@
+2025-10-31T23:48:02Z scheduler: hold dispatch exports until the warehouse cutover begins
+2025-10-31T23:50:00Z seq=1421 job=warehouse-receipts QUEUED
+2025-10-31T23:50:00Z seq=1422 job=allocation-run QUEUED
+2025-10-31T23:50:00Z seq=1423 job=carrier-labels QUEUED
+2025-10-31T23:50:01Z seq=1424 job=stock-ledger-snapshot QUEUED
+2025-10-31T23:50:02Z seq=1425 job=refresh-dock-board QUEUED
+2025-10-31T23:51:17Z seq=1428 job=allocation-run START
+2025-10-31T23:53:08Z worker-alloc allocation-run: waiting on inbound receipts for south dock
+2025-10-31T23:50:05Z seq=1426 job=warehouse-receipts START
+2025-10-31T23:56:09Z worker-ingest warehouse-receipts: processed 746 of 1,820 receipts
+2025-10-31T23:50:06Z seq=1427 job=stock-ledger-snapshot START
+2025-10-31T23:55:33Z worker-store stock-ledger-snapshot: copied 48 of 64 partitions
+2025-10-31T23:57:51Z seq=1432 job=stock-ledger-snapshot SUCCESS
+2025-10-31T23:57:52Z worker-store heartbeat
+2025-10-31T23:52:01Z seq=1429 job=refresh-dock-board START
+2025-10-31T23:52:54Z seq=1430 job=refresh-dock-board SUCCESS
+2025-10-31T23:57:24Z seq=1431 job=carrier-labels START
+2025-10-31T23:58:00Z scheduler: logfile rolling before ledger close

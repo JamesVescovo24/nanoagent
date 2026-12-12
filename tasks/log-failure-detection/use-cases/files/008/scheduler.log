@@ -1,0 +1,21 @@
+2025-10-07T04:00:00Z scheduler: starting claims close for region east
+2025-10-07T04:00:01Z seq=711 job=claim-attachment-index QUEUED
+2025-10-07T04:00:01Z seq=712 job=export-claim-summary QUEUED
+2025-10-07T04:00:05Z seq=714 job=claim-attachment-index START
+2025-10-07T04:03:00Z scheduler: connection to claim-worker-2 interrupted
+2025-10-07T04:06:20Z seq=721 job=claim-attachment-index QUEUED
+2025-10-07T04:06:22Z seq=722 job=claim-attachment-index START
+2025-10-07T04:00:02Z seq=713 job=render-adjuster-packets QUEUED
+2025-10-07T04:00:07Z seq=715 job=export-claim-summary START
+2025-10-07T04:00:10Z seq=716 job=render-adjuster-packets START
+2025-10-07T04:02:48Z worker-report export-claim-summary: wrote 9,274 claims to close report
+2025-10-07T04:02:49Z seq=717 job=export-claim-summary SUCCESS
+2025-10-07T04:04:29Z worker-report render-adjuster-packets: PDF renderer exited while loading rider disclosures
+2025-10-07T04:04:30Z seq=718 job=render-adjuster-packets ERROR
+2025-10-07T04:05:54Z seq=719 job=check-claims-sftp START
+2025-10-07T04:06:04Z seq=720 job=check-claims-sftp SUCCESS
+2025-10-07T04:07:38Z worker-claims-1 claim-attachment-index: reindex in progress, 812 claims remaining
+2025-10-07T04:08:02Z scheduler: claim-worker-2 reconnected, flushing buffered events with original timestamps
+2025-10-07T04:02:58Z worker-claims-2 claim-attachment-index: acknowledgement missed, local index was closed
+2025-10-07T04:02:59Z seq=723 job=claim-attachment-index ERROR
+2025-10-07T04:08:17Z worker-claims-1 heartbeat

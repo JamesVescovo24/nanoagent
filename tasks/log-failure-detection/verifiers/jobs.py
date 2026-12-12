@@ -1,4 +1,4 @@
-"""What every log-failure-detection verifier shares: the jobs the prompt names and the case's scheduler.log read
+"""What every log-failure-detection verifier shares: the jobs the prompt names and the case's attached logs read
 into the student's jobs and events, the student's replay (verifier/rules.py, copied below with its KINDS and FAIL) for each job's final
 status, and the reply's lines checked."""
 
@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
+TASK = Path(__file__).resolve().parent.parent
 KINDS = {'QUEUED': 'queued', 'START': 'running', 'ERROR': 'failed', 'SUCCESS': 'succeeded'}
 FAIL = {'running', 'failed', 'missing'}
 
@@ -36,14 +36,15 @@ def replay(jobs, events):
 
 
 def read(case):
-    """The events of the case's scheduler.log, whose lines read `<timestamp> seq=<n> job=<id> <EVENT>` (other lines,
-    such as worker notes, carry no event)."""
+    """Read event records from every attached log in the case."""
+    source = json.loads((TASK / "use-cases" / f"{case}.json").read_text(encoding="utf-8"))
+    event_line = re.compile(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) seq=(\d+) job=(\S+) (QUEUED|START|ERROR|SUCCESS)")
     events = []
-    for line in (FILES / case / "scheduler.log").read_text(encoding="utf-8").splitlines():
-        found = re.fullmatch(r"(\S+Z) seq=(\d+) job=(\S+) (QUEUED|START|ERROR|SUCCESS)", line.strip())
-        if found:
-            stamp, seq, job, kind = found.groups()
-            events.append(Event(job, stamp, int(seq), kind))
+    for stored in source["files"].values():
+        for line in (TASK / stored).read_text(encoding="utf-8").splitlines():
+            if found := event_line.fullmatch(line.strip()):
+                stamp, seq, job, kind = found.groups()
+                events.append(Event(job, stamp, int(seq), kind))
     return events
 
 
@@ -61,10 +62,17 @@ def answer(case, jobs):
 def check_answer(run, expected):
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
-    found = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
+    reply = replies[-1] if replies else ""
+    found = list(re.finditer(r"<answer>(.*?)</answer>", reply, re.S))
     if not found:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    got = [" ".join(line.split()) for line in found[-1].splitlines() if line.strip()]
+    last = found[-1]
+    for tag, start, end in (("<answer>", last.start(), last.start(1)), ("</answer>", last.end(1), last.end())):
+        before = reply[:start].rsplit("\n", 1)[-1]
+        after = reply[end:].split("\n", 1)[0]
+        if before.strip() or after.strip():
+            return {"correct": False, "reason": f"{tag} must be on its own line"}
+    got = [line.strip() for line in last.group(1).splitlines() if line.strip()]
     for index, want in enumerate(expected):
         if index >= len(got):
             return {"correct": False, "reason": f"the answer stops before {want!r}"}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I need to replay the feature flag smoke tests before the release, and the test runner can only do one job at a time. How should I queue the jobs?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".github/workflows/flag-smoke.yml": "use-cases/files/010/.github/workflows/flag-smoke.yml"
+  }
+}

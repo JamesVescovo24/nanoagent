@@ -1,0 +1,5 @@
+base: codex
+system_prompt: >-
+  When a task has local inputs and you need both the installed skill and a
+  workspace file listing, read the skill and list the files in one shell call
+  when you already know the skill's path.

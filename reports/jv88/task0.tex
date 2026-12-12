@@ -1,0 +1,566 @@
+\paragraph{json-schema-migration.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 69,837 & 85,136 & 2,873 & 10/10 & 13.6 \\
+deepseek-v4.1-flash-1017 & codex & 39,782 & 44,680 & 2,532 & 9/10 & 12.2 \\
+deepseek-v4.1-flash-1017 & hermes & 51,008 & 61,833 & 1,249 & 10/10 & 15.4 \\
+deepseek-v4.1-flash-1017 & pi & 3,686 & 9,687 & 1,040 & 10/10 & 5.5 \\
+deepseek-v4.1-flash-1017 & dsh & 26,291 & 28,893 & 1,110 & 9/10 & 9.1 \\
+gpt-oss-20b & claude & 15,974 & 33,028 & 791 & 0/10 & 24.0 \\
+gpt-oss-20b & codex & 3,277 & 8,710 & 344 & 0/10 & 9.7 \\
+gpt-oss-20b & hermes & 133,632 & 170,341 & 4,032 & 1/10 & 93.8 \\
+gpt-oss-20b & pi & 819 & 5,424 & 918 & 2/10 & 15.5 \\
+gpt-oss-20b & dsh & 10,547 & 15,117 & 783 & 1/10 & 18.9 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failed runs
+\begin{itemize}\small\raggedright
+\item deepseek-v4.1-flash-1017, codex, case 008 (20261211T160755657226)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}codex\allowbreak{} \allowbreak{}failed:\allowbreak{} \allowbreak{}Unterminated\allowbreak{} \allowbreak{}string\allowbreak{} \allowbreak{}starting\allowbreak{} \allowbreak{}at:\allowbreak{} \allowbreak{}line\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}column\allowbreak{} \allowbreak{}1161\allowbreak{} \allowbreak{}(char\allowbreak{} \allowbreak{}1160)
+\item deepseek-v4.1-flash-1017, dsh, case 008 (20261211T161441615583)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}dsh\allowbreak{} \allowbreak{}failed:\allowbreak{} \allowbreak{}Unterminated\allowbreak{} \allowbreak{}string\allowbreak{} \allowbreak{}starting\allowbreak{} \allowbreak{}at:\allowbreak{} \allowbreak{}line\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}column\allowbreak{} \allowbreak{}250\allowbreak{} \allowbreak{}(char\allowbreak{} \allowbreak{}249)
+\item gpt-oss-20b, claude, case 001 (20261211T161137804136)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 002 (20261211T161151054501)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 003 (20261211T161207509233)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'userId':\allowbreak{} \allowbreak{}7,\allowbreak{} \allowbreak{}'name':\allowbreak{} \allowbreak{}'Marie\allowbreak{} \allowbreak{}Curie',\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'marie@example.pl',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}False,\allowbreak{} \allowbreak{}'postalCode':\allowbreak{} \allowbreak{}'00-001',\allowbreak{} \allowbreak{}'countryCode':\allowbreak{} \allowbreak{}'pl'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, claude, case 004 (20261211T161232623430)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'user\_id':\allowbreak{} \allowbreak{}5,\allowbreak{} \allowbreak{}'first\_name':\allowbreak{} \allowbreak{}'Sam',\allowbreak{} \allowbreak{}'last\_name':\allowbreak{} \allowbreak{}"O'Neil",\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'sam.oneil@example.ie',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}False,\allowbreak{} \allowbreak{}'zip\_code':\allowbreak{} \allowbreak{}'D02\allowbreak{} \allowbreak{}X285',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'IE'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, claude, case 005 (20261211T161303998798)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 006 (20261211T161328052687)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 007 (20261211T161356844117)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 008 (20261211T161421551243)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 009 (20261211T161443688931)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, claude, case 010 (20261211T161511628728)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 001 (20261211T161137807939)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 002 (20261211T161151070614)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 003 (20261211T161207533200)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 004 (20261211T161236802371)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 005 (20261211T161304818017)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 006 (20261211T161328986371)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 007 (20261211T161403498074)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 008 (20261211T161422632130)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}codex\allowbreak{} \allowbreak{}failed:\allowbreak{} \allowbreak{}Unterminated\allowbreak{} \allowbreak{}string\allowbreak{} \allowbreak{}starting\allowbreak{} \allowbreak{}at:\allowbreak{} \allowbreak{}line\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}column\allowbreak{} \allowbreak{}845\allowbreak{} \allowbreak{}(char\allowbreak{} \allowbreak{}844)
+\item gpt-oss-20b, codex, case 009 (20261211T161450714110)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, codex, case 010 (20261211T161512801776)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, hermes, case 001 (20261211T161137785528)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'id':\allowbreak{} \allowbreak{}2001,\allowbreak{} \allowbreak{}'first\_name':\allowbreak{} \allowbreak{}'Priya',\allowbreak{} \allowbreak{}'last\_name':\allowbreak{} \allowbreak{}'Raman',\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'PRIYA.RAMAN@EXAMPLE.COM\allowbreak{}',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}True,\allowbreak{} \allowbreak{}'zip':\allowbreak{} \allowbreak{}'02139',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'US'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, hermes, case 002 (20261211T161159374220)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'id':\allowbreak{} \allowbreak{}31,\allowbreak{} \allowbreak{}'first\_name':\allowbreak{} \allowbreak{}'Ingrid',\allowbreak{} \allowbreak{}'last\_name':\allowbreak{} \allowbreak{}'Bergstr\textbackslash{}u\{00F6\}m',\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'ingrid@example.se',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}True,\allowbreak{} \allowbreak{}'zip':\allowbreak{} \allowbreak{}'114\allowbreak{} \allowbreak{}55',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'SE'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, hermes, case 003 (20261211T161213522105)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}holds\allowbreak{} \allowbreak{}4\allowbreak{} \allowbreak{}records,\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}3
+\item gpt-oss-20b, hermes, case 004 (20261211T161245045109)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}holds\allowbreak{} \allowbreak{}2\allowbreak{} \allowbreak{}records,\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}3
+\item gpt-oss-20b, hermes, case 005 (20261211T161315515483)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'id':\allowbreak{} \allowbreak{}900,\allowbreak{} \allowbreak{}'name':\allowbreak{} \allowbreak{}'Zo\textbackslash{}u\{00EB\}\allowbreak{}   \allowbreak{}van\allowbreak{}  \allowbreak{}der\allowbreak{} \allowbreak{}Berg',\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'ZOE@EXAMPLE.NL',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}True,\allowbreak{} \allowbreak{}'zip':\allowbreak{} \allowbreak{}'1012\allowbreak{} \allowbreak{}AB',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'NL'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, hermes, case 006 (20261211T161342193886)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'id':\allowbreak{} \allowbreak{}'4518',\allowbreak{} \allowbreak{}'full\_name':\allowbreak{} \allowbreak{}'\allowbreak{} \allowbreak{}Luc\textbackslash{}u\{00ED\}a\allowbreak{} \allowbreak{}de\allowbreak{} \allowbreak{}la\textbackslash{}nCruz\allowbreak{} \allowbreak{}',\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'\allowbreak{} \allowbreak{}LUCIA.CRuz@example.org\allowbreak{} \allowbreak{}',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}'\allowbreak{} \allowbreak{}YES\allowbreak{} \allowbreak{}',\allowbreak{} \allowbreak{}'zip':\allowbreak{} \allowbreak{}'01002',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'us'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, hermes, case 007 (20261211T161409187368)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'id':\allowbreak{} \allowbreak{}'000871',\allowbreak{} \allowbreak{}'full\_name':\allowbreak{} \allowbreak{}'Natalie\allowbreak{}  \allowbreak{}Park',\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'park.family@example.org\allowbreak{}',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}True,\allowbreak{} \allowbreak{}'zip':\allowbreak{} \allowbreak{}'98107',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'US'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, hermes, case 008 (20261211T161429652141)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}holds\allowbreak{} \allowbreak{}2\allowbreak{} \allowbreak{}records,\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}3
+\item gpt-oss-20b, hermes, case 010 (20261211T161520320268)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, pi, case 001 (20261211T161137801984)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}not\allowbreak{} \allowbreak{}valid\allowbreak{} \allowbreak{}JSON:\allowbreak{} \allowbreak{}Expecting\allowbreak{} \allowbreak{}value:\allowbreak{} \allowbreak{}line\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}column\allowbreak{} \allowbreak{}2\allowbreak{} \allowbreak{}(char\allowbreak{} \allowbreak{}1)
+\item gpt-oss-20b, pi, case 002 (20261211T161202370380)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, pi, case 003 (20261211T161221894461)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, pi, case 004 (20261211T161249057981)\par
+Verifier. record\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}\{'id':\allowbreak{} \allowbreak{}5,\allowbreak{} \allowbreak{}'first\_name':\allowbreak{} \allowbreak{}'Sam',\allowbreak{} \allowbreak{}'last\_name':\allowbreak{} \allowbreak{}"O'Neil",\allowbreak{} \allowbreak{}'email':\allowbreak{} \allowbreak{}'sam.oneil@example.ie',\allowbreak{} \allowbreak{}'active':\allowbreak{} \allowbreak{}False,\allowbreak{} \allowbreak{}'zip':\allowbreak{} \allowbreak{}'D02\allowbreak{} \allowbreak{}X285',\allowbreak{} \allowbreak{}'country':\allowbreak{} \allowbreak{}'IE'\},\allowbreak{} \allowbreak{}expected\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}keys\allowbreak{} \allowbreak{}['country\_code',\allowbreak{} \allowbreak{}'display\_name',\allowbreak{} \allowbreak{}'email',\allowbreak{} \allowbreak{}'enabled',\allowbreak{} \allowbreak{}'postal\_code',\allowbreak{} \allowbreak{}'user\_id']
+\item gpt-oss-20b, pi, case 006 (20261211T161352025162)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, pi, case 007 (20261211T161415357396)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, pi, case 009 (20261211T161504796828)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, pi, case 010 (20261211T161525120173)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 001 (20261211T161144864918)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 002 (20261211T161205281794)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 003 (20261211T161224673801)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 004 (20261211T161256155840)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 006 (20261211T161354675458)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 007 (20261211T161420018813)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 008 (20261211T161442360503)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}dsh\allowbreak{} \allowbreak{}failed:\allowbreak{} \allowbreak{}Unterminated\allowbreak{} \allowbreak{}string\allowbreak{} \allowbreak{}starting\allowbreak{} \allowbreak{}at:\allowbreak{} \allowbreak{}line\allowbreak{} \allowbreak{}1\allowbreak{} \allowbreak{}column\allowbreak{} \allowbreak{}248\allowbreak{} \allowbreak{}(char\allowbreak{} \allowbreak{}247)
+\item gpt-oss-20b, dsh, case 009 (20261211T161509246470)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\item gpt-oss-20b, dsh, case 010 (20261211T161530339904)\par
+Verifier. users\_v2.json\allowbreak{} \allowbreak{}is\allowbreak{} \allowbreak{}missing\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}the\allowbreak{} \allowbreak{}working\allowbreak{} \allowbreak{}folder
+\end{itemize}
+
+\paragraph{dependency-ordering.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 14,797 & 28,662 & 776 & 10/10 & 5.4 \\
+deepseek-v4.1-flash-1017 & codex & 14,720 & 17,678 & 846 & 10/10 & 5.4 \\
+deepseek-v4.1-flash-1017 & hermes & 39,181 & 49,857 & 625 & 10/10 & 13.3 \\
+deepseek-v4.1-flash-1017 & pi & 1,907 & 6,983 & 613 & 10/10 & 4.2 \\
+deepseek-v4.1-flash-1017 & dsh & 15,693 & 17,994 & 512 & 10/10 & 8.0 \\
+gpt-oss-20b & claude & 15,053 & 25,098 & 1,254 & 0/10 & 26.4 \\
+gpt-oss-20b & codex & 1,434 & 7,224 & 354 & 0/10 & 10.7 \\
+gpt-oss-20b & hermes & 107,520 & 140,577 & 2,348 & 0/10 & 74.7 \\
+gpt-oss-20b & pi & 205 & 3,044 & 648 & 1/10 & 8.7 \\
+gpt-oss-20b & dsh & 7,680 & 11,524 & 628 & 0/10 & 16.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failed runs
+\begin{itemize}\small\raggedright
+\item gpt-oss-20b, claude, case 001 (20261211T161539610417)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 002 (20261211T161605103133)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 003 (20261211T161627774147)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 004 (20261211T161649219778)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 005 (20261211T161706794813)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 006 (20261211T161726414283)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 007 (20261211T161744330574)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 008 (20261211T161815162756)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 009 (20261211T161844106373)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, claude, case 010 (20261211T161902451563)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 001 (20261211T161540330874)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 002 (20261211T161605288084)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 003 (20261211T161628482942)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 004 (20261211T161651485444)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 005 (20261211T161709858899)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 006 (20261211T161727390746)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 007 (20261211T161747805206)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 008 (20261211T161815524731)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 009 (20261211T161844611423)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, codex, case 010 (20261211T161907043765)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 001 (20261211T161546244865)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 002 (20261211T161607887898)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 003 (20261211T161631604629)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 004 (20261211T161652698036)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 005 (20261211T161712607135)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 006 (20261211T161730849486)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 007 (20261211T161753352293)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 008 (20261211T161825027665)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 009 (20261211T161849886988)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, hermes, case 010 (20261211T161913030671)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 001 (20261211T161556166241)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 003 (20261211T161642125976)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 004 (20261211T161700758633)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 005 (20261211T161716202842)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, pi, case 006 (20261211T161737399261)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 007 (20261211T161805612919)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, pi, case 008 (20261211T161827719834)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 009 (20261211T161854458902)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, pi, case 010 (20261211T161917633522)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 001 (20261211T161559281419)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 002 (20261211T161618807019)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 003 (20261211T161643519439)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 004 (20261211T161705173979)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 005 (20261211T161720459750)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 006 (20261211T161741611099)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 007 (20261211T161810475958)\par
+Harness error. dsh\allowbreak{} \allowbreak{}ended\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}status\allowbreak{} \allowbreak{}1,\allowbreak{} \allowbreak{}reason\allowbreak{} \allowbreak{}\{"kind":\allowbreak{} \allowbreak{}"error",\allowbreak{} \allowbreak{}"error":\allowbreak{} \allowbreak{}\{"message":\allowbreak{} \allowbreak{}"Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed",\allowbreak{} \allowbreak{}"code":\allowbreak{} \allowbreak{}"PI\_AI\_ERROR"\}\}:\allowbreak{} \allowbreak{}dsh:\allowbreak{} \allowbreak{}PI\_AI\_ERROR:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, dsh, case 008 (20261211T161834196959)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\item gpt-oss-20b, dsh, case 009 (20261211T161859386464)\par
+Harness error. dsh\allowbreak{} \allowbreak{}ended\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}status\allowbreak{} \allowbreak{}1,\allowbreak{} \allowbreak{}reason\allowbreak{} \allowbreak{}\{"kind":\allowbreak{} \allowbreak{}"error",\allowbreak{} \allowbreak{}"error":\allowbreak{} \allowbreak{}\{"message":\allowbreak{} \allowbreak{}"Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed",\allowbreak{} \allowbreak{}"code":\allowbreak{} \allowbreak{}"PI\_AI\_ERROR"\}\}:\allowbreak{} \allowbreak{}dsh:\allowbreak{} \allowbreak{}PI\_AI\_ERROR:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, dsh, case 010 (20261211T161927616769)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}an\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}each\allowbreak{} \allowbreak{}tag\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}line
+\end{itemize}
+
+\paragraph{log-failure-detection.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 14,822 & 28,797 & 951 & 10/10 & 5.0 \\
+deepseek-v4.1-flash-1017 & codex & 16,474 & 19,731 & 1,414 & 10/10 & 7.0 \\
+deepseek-v4.1-flash-1017 & hermes & 34,598 & 45,282 & 1,028 & 10/10 & 12.7 \\
+deepseek-v4.1-flash-1017 & pi & 2,419 & 8,162 & 899 & 10/10 & 4.8 \\
+deepseek-v4.1-flash-1017 & dsh & 15,603 & 18,109 & 752 & 10/10 & 6.9 \\
+gpt-oss-20b & claude & 11,162 & 23,896 & 870 & 1/10 & 19.6 \\
+gpt-oss-20b & codex & 1,434 & 10,814 & 637 & 0/10 & 16.9 \\
+gpt-oss-20b & hermes & 63,693 & 91,730 & 2,261 & 0/10 & 60.8 \\
+gpt-oss-20b & pi & 205 & 3,278 & 801 & 0/10 & 10.9 \\
+gpt-oss-20b & dsh & 9,114 & 13,598 & 719 & 3/10 & 18.0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failed runs
+\begin{itemize}\small\raggedright
+\item gpt-oss-20b, claude, case 001 (20261211T161930315660)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 002 (20261211T161959285280)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 003 (20261211T162018167471)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 005 (20261211T162106071917)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 006 (20261211T162127085220)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 007 (20261211T162145242958)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 008 (20261211T162204901355)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 009 (20261211T162223463672)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 010 (20261211T162246107661)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 001 (20261211T161936050773)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 002 (20261211T162002514258)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 003 (20261211T162021525870)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 004 (20261211T162042620039)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 005 (20261211T162108987302)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 006 (20261211T162127833583)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 007 (20261211T162146253255)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 008 (20261211T162205942340)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 009 (20261211T162226862649)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 010 (20261211T162248653729)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 001 (20261211T161948599297)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 002 (20261211T162006105121)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 003 (20261211T162024738903)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 004 (20261211T162043624753)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 005 (20261211T162110914310)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 006 (20261211T162131664404)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 007 (20261211T162150045313)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 008 (20261211T162207386227)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 009 (20261211T162227891889)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 010 (20261211T162251337937)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 001 (20261211T161950803549)\par
+Verifier. the\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}'Needs\allowbreak{} \allowbreak{}attention:\allowbreak{} \allowbreak{}etl-customers,\allowbreak{} \allowbreak{}rebuild-search-index,\allowbreak{} \allowbreak{}export-finance,\allowbreak{} \allowbreak{}purge-temp-files'\allowbreak{} \allowbreak{}where\allowbreak{} \allowbreak{}'Needs\allowbreak{} \allowbreak{}attention:\allowbreak{} \allowbreak{}etl-customers,\allowbreak{} \allowbreak{}rebuild-search-index,\allowbreak{} \allowbreak{}purge-temp-files'\allowbreak{} \allowbreak{}belongs
+\item gpt-oss-20b, pi, case 002 (20261211T162010894869)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 003 (20261211T162033438248)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 004 (20261211T162054624951)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 005 (20261211T162117199978)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 006 (20261211T162136728572)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 007 (20261211T162156427456)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 008 (20261211T162210731614)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 009 (20261211T162236796416)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 010 (20261211T162258403482)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 001 (20261211T161955897632)\par
+Verifier. the\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}'export-finance:\allowbreak{} \allowbreak{}running'\allowbreak{} \allowbreak{}where\allowbreak{} \allowbreak{}'export-finance:\allowbreak{} \allowbreak{}queued'\allowbreak{} \allowbreak{}belongs
+\item gpt-oss-20b, dsh, case 004 (20261211T162103019205)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 005 (20261211T162121611967)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 006 (20261211T162138617095)\par
+Harness error. dsh\allowbreak{} \allowbreak{}ended\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}status\allowbreak{} \allowbreak{}1,\allowbreak{} \allowbreak{}reason\allowbreak{} \allowbreak{}\{"kind":\allowbreak{} \allowbreak{}"error",\allowbreak{} \allowbreak{}"error":\allowbreak{} \allowbreak{}\{"message":\allowbreak{} \allowbreak{}"Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed",\allowbreak{} \allowbreak{}"code":\allowbreak{} \allowbreak{}"PI\_AI\_ERROR"\}\}:\allowbreak{} \allowbreak{}dsh:\allowbreak{} \allowbreak{}PI\_AI\_ERROR:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, dsh, case 007 (20261211T162159295837)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 008 (20261211T162218066073)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 010 (20261211T162259099990)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}...\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}block
+\end{itemize}
+
+\paragraph{sql-query-repair.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 179,315 & 204,856 & 4,533 & 10/10 & 25.7 \\
+deepseek-v4.1-flash-1017 & codex & 149,709 & 163,597 & 5,229 & 10/10 & 33.1 \\
+deepseek-v4.1-flash-1017 & hermes & 281,229 & 298,162 & 4,574 & 10/10 & 52.0 \\
+deepseek-v4.1-flash-1017 & pi & 175,578 & 188,926 & 3,878 & 10/10 & 103.4 \\
+deepseek-v4.1-flash-1017 & dsh & 102,733 & 111,116 & 2,870 & 10/10 & 20.7 \\
+gpt-oss-20b & claude & 17,101 & 32,193 & 1,312 & 0/10 & 30.9 \\
+gpt-oss-20b & codex & 3,994 & 11,619 & 630 & 0/10 & 14.2 \\
+gpt-oss-20b & hermes & 82,330 & 113,583 & 2,298 & 0/10 & 67.1 \\
+gpt-oss-20b & pi & 102 & 2,774 & 352 & 0/10 & 6.7 \\
+gpt-oss-20b & dsh & 10,854 & 15,600 & 670 & 0/10 & 16.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failed runs
+\begin{itemize}\small\raggedright
+\item gpt-oss-20b, claude, case 001 (20261211T162301740153)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 002 (20261211T162330087812)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 003 (20261211T162354831570)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 004 (20261211T162412468632)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 005 (20261211T162438265315)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 006 (20261211T162511694773)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, claude, case 007 (20261211T162539191457)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 008 (20261211T162601511130)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, claude, case 009 (20261211T162626246916)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, claude, case 010 (20261211T162651185681)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, codex, case 001 (20261211T162301986292)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, codex, case 002 (20261211T162333245713)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, codex, case 003 (20261211T162357243829)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, codex, case 004 (20261211T162416141390)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, codex, case 005 (20261211T162440881047)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, codex, case 006 (20261211T162515435893)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, codex, case 007 (20261211T162540838220)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, codex, case 008 (20261211T162602331586)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, codex, case 009 (20261211T162627906090)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, codex, case 010 (20261211T162657729240)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, hermes, case 001 (20261211T162314243786)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 002 (20261211T162335635459)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 003 (20261211T162401690854)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 004 (20261211T162418810484)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 005 (20261211T162451208054)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 006 (20261211T162517664437)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 007 (20261211T162546855813)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 008 (20261211T162611686507)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 009 (20261211T162627944954)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, hermes, case 010 (20261211T162719458533)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, pi, case 001 (20261211T162319001927)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 002 (20261211T162346627743)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 003 (20261211T162403533347)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 004 (20261211T162430296460)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 005 (20261211T162500286868)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}needs\allowbreak{} \allowbreak{}\textless{}answer\textgreater{}\allowbreak{} \allowbreak{}and\allowbreak{} \allowbreak{}\textless{}/answer\textgreater{}\allowbreak{} \allowbreak{}on\allowbreak{} \allowbreak{}their\allowbreak{} \allowbreak{}own\allowbreak{} \allowbreak{}lines
+\item gpt-oss-20b, pi, case 006 (20261211T162526739149)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 007 (20261211T162548287838)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 008 (20261211T162620369418)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, pi, case 009 (20261211T162637766373)\par
+Harness error. RunnerError:\allowbreak{} \allowbreak{}Upstream\allowbreak{} \allowbreak{}error\allowbreak{} \allowbreak{}from\allowbreak{} \allowbreak{}Darkbloom:\allowbreak{} \allowbreak{}inference\allowbreak{} \allowbreak{}generation\allowbreak{} \allowbreak{}failed
+\item gpt-oss-20b, pi, case 010 (20261211T162732764434)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 001 (20261211T162325148313)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 002 (20261211T162349588189)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 003 (20261211T162408734627)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 004 (20261211T162436089112)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 005 (20261211T162504274440)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 006 (20261211T162530806042)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 007 (20261211T162558666542)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 008 (20261211T162624286816)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 009 (20261211T162642336399)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\item gpt-oss-20b, dsh, case 010 (20261211T162740257043)\par
+Verifier. the\allowbreak{} \allowbreak{}transcript\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}assistant\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}in\allowbreak{} \allowbreak{}text
+\end{itemize}
+
+\paragraph{invoice-reconciliation.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 26,880 & 40,012 & 1,552 & 10/10 & 7.8 \\
+deepseek-v4.1-flash-1017 & codex & 17,600 & 21,042 & 1,198 & 10/10 & 6.6 \\
+deepseek-v4.1-flash-1017 & hermes & 37,824 & 48,485 & 997 & 10/10 & 12.6 \\
+deepseek-v4.1-flash-1017 & pi & 5,504 & 9,629 & 1,024 & 10/10 & 6.0 \\
+deepseek-v4.1-flash-1017 & dsh & 18,355 & 20,814 & 710 & 10/10 & 8.3 \\
+gpt-oss-20b & claude & 22,938 & 37,098 & 973 & 0/10 & 24.0 \\
+gpt-oss-20b & codex & 3,686 & 9,727 & 423 & 0/10 & 10.9 \\
+gpt-oss-20b & hermes & 59,187 & 85,917 & 2,677 & 0/10 & 67.2 \\
+gpt-oss-20b & pi & 1,126 & 4,988 & 736 & 3/10 & 13.8 \\
+gpt-oss-20b & dsh & 9,626 & 14,584 & 629 & 4/10 & 15.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failed runs
+\begin{itemize}\small\raggedright
+\item gpt-oss-20b, claude, case 001 (20261211T162750746899)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 002 (20261211T162820409034)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 003 (20261211T162903807254)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 004 (20261211T162932066762)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 005 (20261211T162952457699)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 006 (20261211T163021820059)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 007 (20261211T163105727318)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 008 (20261211T163125162376)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 009 (20261211T163150344607)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, claude, case 010 (20261211T163220922539)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 001 (20261211T162752697420)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 002 (20261211T162824323437)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 003 (20261211T162907065105)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 004 (20261211T162933949101)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 005 (20261211T162955917982)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 006 (20261211T163022767909)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 007 (20261211T163106394838)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 008 (20261211T163130028686)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 009 (20261211T163151172076)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, codex, case 010 (20261211T163221392092)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 001 (20261211T162800599233)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 002 (20261211T162834413092)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 003 (20261211T162911150381)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 004 (20261211T162945609705)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 005 (20261211T163003682348)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 006 (20261211T163042651648)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 007 (20261211T163107994231)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 008 (20261211T163139742271)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 009 (20261211T163200786445)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, hermes, case 010 (20261211T163229698336)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 003 (20261211T162916740893)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 004 (20261211T162948165275)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 005 (20261211T163010503936)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 006 (20261211T163050746677)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 008 (20261211T163141785624)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 009 (20261211T163208158389)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, pi, case 010 (20261211T163236145856)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 002 (20261211T162858157697)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 003 (20261211T162923517254)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 005 (20261211T163017411399)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 006 (20261211T163054232269)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 007 (20261211T163120335857)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\item gpt-oss-20b, dsh, case 010 (20261211T163242034416)\par
+Verifier. the\allowbreak{} \allowbreak{}final\allowbreak{} \allowbreak{}reply\allowbreak{} \allowbreak{}has\allowbreak{} \allowbreak{}no\allowbreak{} \allowbreak{}complete\allowbreak{} \allowbreak{}answer\allowbreak{} \allowbreak{}block\allowbreak{} \allowbreak{}with\allowbreak{} \allowbreak{}standalone\allowbreak{} \allowbreak{}tags\allowbreak{} \allowbreak{}as\allowbreak{} \allowbreak{}its\allowbreak{} \allowbreak{}last\allowbreak{} \allowbreak{}block
+\end{itemize}

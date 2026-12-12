@@ -1,0 +1,138 @@
+% The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
+%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   latexmk -cd -pdf reports/<NetID>/report.tex                 (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+
+\title{Batching Workspace Inspection in a Coding Agent}
+\author{James Vescovo (\texttt{jv88})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+I ran all reference harnesses on the course's DeepSeek configuration through Nebius and on GPT-OSS-20B through Darkbloom. The sweep reused matching Codex pilot records. Both model configurations use medium reasoning effort and pin the provider. \href{https://openrouter.ai/openai/gpt-oss-20b}{OpenRouter model and provider settings.}
+
+Each row gives the mean cached input, total input, output, and elapsed time for the named harness and model, alongside the number of runs the verifier accepted. Input includes cached tokens. Each failure entry gives the verifier's reason or the recorded harness error. The \TotalRuns{} records account for \$\TotalCost{} in recorded model charges, including the reused records.
+
+DeepSeek completed most cases successfully across the reference harnesses. GPT-OSS-20B frequently omitted the required answer block or output file, and some of its runs ended with an upstream generation error. The tables show performance for each model and its pinned provider together. I used the DeepSeek configuration for the intervention so the follow-up could measure efficiency against a baseline that usually finished the task correctly.
+
+\begin{verbatim}
+tasks='[json-schema-migration,dependency-ordering,'
+tasks+='log-failure-detection,sql-query-repair,invoice-reconciliation]'
+models='[deepseek/deepseek-v4.1-flash-1017,openai/gpt-oss-20b]'
+./run.sh sweep "tasks=$tasks" "models=$models"
+\end{verbatim}
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+I evaluated my benchmark tasks. JSON Schema Migration converts legacy CSV, JSON, and JSON Lines exports into a typed JSON file. Dependency Ordering finds a valid job order or a cycle in a GitHub Actions workflow. Log Failure Detection reconstructs the latest status of the requested jobs from scheduler events. SQL Query Repair fixes a report query against a SQLite snapshot. Invoice Reconciliation computes exact outstanding balances from invoice and payment exports.
+
+Each task begins with a written specification and local files, then requires the agent to interpret the inputs and produce a result that a deterministic verifier can check. The input formats and computations vary, from graph traversal and event ordering to exact arithmetic and relational queries. They share the need to discover inputs, while the work after discovery varies enough to test when batching initialization matters. In the default Codex pilot, Migration and SQL Repair were hard by the course's tool-call criterion. Ordering, Log Detection, and Reconciliation were medium.
+
+\section*{2. Task Validation}
+\paragraph{JSON Schema Migration.}
+The verifier opens the original attached CSV, JSON array, or JSON Lines file and computes the expected records field by field. It checks array order, unique and exact key membership, scalar types, and normalized values in the submitted JSON. The new cases exercise quoted line breaks, shared email addresses, large integer IDs, an empty export, and a spreadsheet export with reordered fields and a byte-order mark.
+
+\paragraph{Dependency Ordering.}
+The verifier loads the specified original workflow and preserves job IDs as text. It builds edges from the jobs' prerequisite declarations and tests for a cycle. For an acyclic workflow it accepts any complete order that places each prerequisite first. The new cases exercise a self-cycle, conditional jobs, reusable workflows with repeated names across files, release matrices, and separate job chains.
+
+\paragraph{Log Failure Detection.}
+The verifier reads the original attached scheduler logs. It filters to the requested jobs, orders events by timestamp and numeric sequence, and derives the final state and attention list. It checks the final answer block against those computed lines. The new cases add rotated logs, equal-time events, delayed events, requeued failures, and partial exports.
+
+\paragraph{SQL Query Repair.}
+The supplied verifier computes report rows independently from the attached SQLite database and same-schema variants. It runs the submitted query under read-only SQLite controls and compares column names and row multiplicities, with row order free. The alternate inputs test conditions such as date boundaries and tied values. A passing query matched each evaluated snapshot, which gives finite evidence of semantic correctness.
+
+\paragraph{Invoice Reconciliation.}
+The supplied verifier reads the original invoice and payment exports, converts dollar amounts to integer cents, and subtracts every signed payment from the invoice with the matching ID. It checks exact balances and invoice order. Overpayments, refunds, deposits, repeated payment rows, and invoices with no payments exercise the balance calculation.
+
+The course checker passed on the original cases for each extended task before the new cases were added. I exercised the case verifiers with valid outputs and deliberately changed answers in their pinned Python environments. For the extended tasks I also changed copies of the starting files and confirmed that the expected output depended on those changes. For the completed SQL and invoice tasks I checked the verifiers and replayed the saved Codex outputs against them.
+
+\paragraph{Prompts used for changed verifiers.}
+These excerpts are from the implementation prompts for the extended tasks.
+
+\begin{quote}\small
+\textbf{Migration.} \textquotedblleft{}Use a realistic data scenario with semantic differences, exercising the CSV and JSONL parsing bug fixes if possible. Verify all 10 deterministically, no model calls or Git staging. Keep changes minimal and supply practical source-mutation evidence.\textquotedblright{}
+
+\textbf{Ordering.} \textquotedblleft{}I noticed the Dependency Ordering skill requires standalone answer tags and exact \verb|, | separator while workflows.py currently accepts inline tags/comma spacing. Please align the verifier in a small change and regress both.\textquotedblright{}
+
+\textbf{Log Detection.} \textquotedblleft{}Please make this align with the stated format and include malformed/inline-tag rejection in your tests.\textquotedblright{} The preceding instruction identified the mismatch between the skill's standalone tags and the shared verifier's acceptance of inline tags.
+\end{quote}
+
+\section*{3. Your Idea and Hypothesis}
+In the reference Codex traces, the agent often read the installed skill and listed its working files in separate model turns. When the skill's path is known, these operations are independent. I added an instruction to perform them in one shell call when the task has local inputs and needs both operations.
+
+I expected the variant to make fewer model calls and consume fewer input tokens per run while maintaining verifier success. A combined inspection lets the model see the instructions and file inventory together. It can save a request that would otherwise carry the conversation again before the agent starts working with the inputs.
+
+\section*{4. Dataset Design and Variation}
+The cases include single-file exports, rotated logs, a pair of billing exports, and workflows with more than one file. The later work ranges from a short ordering or arithmetic computation to iterating on a report query. Migration writes a JSON artifact, while the other tasks use structured answer blocks. These differences let the same instruction encounter several kinds of initial workspace inspection and different amounts of downstream work.
+
+Both arms receive the same prompt, skill, and starting files for each case and are judged by the same deterministic verifier. The instruction applies to any task with local inputs, so it can change how the agent inspects the workspace while keeping the answer requirements fixed.
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline is the pinned Codex harness. The variant is \texttt{codex-batched-inspection}. Both used the same DeepSeek release and Nebius endpoint, medium reasoning effort, the same token limits, and the same sandbox. I checked the saved model requests for these settings. The sweep reused the matching baseline pilot and variant trace checks. \href{https://github.com/openai/codex}{Codex source.} \href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{Course benchmark.}
+
+The baseline passed \ComparisonOverallBaselineRight{} of \ComparisonOverallBaselineRuns{} runs, with means of \ComparisonOverallBaselineModelCalls{} model calls and \ComparisonOverallBaselineInput{} input tokens per run. The variant passed \ComparisonOverallVariantRight{} of \ComparisonOverallVariantRuns{} runs, with means of \ComparisonOverallVariantModelCalls{} model calls and \ComparisonOverallVariantInput{} input tokens. Recorded provider charges for these runs were \$\ComparisonOverallBaselineCost{} and \$\ComparisonOverallVariantCost{} respectively.
+
+\begin{verbatim}
+tasks='[json-schema-migration,dependency-ordering,'
+tasks+='log-failure-detection,sql-query-repair,invoice-reconciliation]'
+model='deepseek/deepseek-v4.1-flash-1017'
+./run.sh sweep "tasks=$tasks" \
+  'harnesses=[codex,codex-batched-inspection]' \
+  "models=[$model]" repeats=3 max_parallel=5
+\end{verbatim}
+
+\section*{6. Harness Modifications}
+\texttt{harnesses/codex-batched-inspection/harness.yaml} declares Codex as its base. The benchmark appends this instruction to the system prompt and runs it with the same Codex command and tools as the baseline.
+
+\begin{quote}
+When a task has local inputs and you need both the installed skill and a workspace file listing, read the skill and list the files in one shell call when you already know the skill's path.
+\end{quote}
+
+In the normalized traces, the first detected skill read and file listing shared a model turn in \ComparisonOverallBaselineInspectionSameTurn{} of \ComparisonOverallBaselineRuns{} baseline runs and \ComparisonOverallVariantInspectionSameTurn{} of \ComparisonOverallVariantRuns{} variant runs. Within those counts, the actions shared a shell call in \ComparisonOverallBaselineInspectionSameCall{} baseline runs and \ComparisonOverallVariantInspectionSameCall{} variant runs. The detector uses verbatim skill text and checks for an attachment name in successful \texttt{ls}, \texttt{find}, or \texttt{rg --files} output. It can miss partial or truncated output and listings produced by other commands.
+
+\section*{7. Evaluation Metrics}
+The primary metrics are verifier success, model calls, and total input tokens per run. Success measures whether the agent fulfilled the request. Model calls measure agent-to-model round trips. Total input tokens measure the prompt and conversation the model processes across those calls, including cached input. Output tokens and elapsed time appear in the reference tables, and the report also uses recorded cost to interpret the follow-up results.
+
+Each arm has \ComparisonRepeats{} runs per case. The comparison table averages the sample standard deviation within each case, giving cases equal weight. A matched-case difference first averages each arm's repeats on the same case and then averages the resulting differences. Harness and verifier failures remain in the success denominator and their recorded resource use remains in the means. The original pilot and follow-up ran at different times and concurrency levels. Caching, provider load, and the agent's choice of queries or shell commands can affect runtime, token counts, and charges, so these repeats describe variation under the observed conditions.
+
+The average within-case standard deviation in model calls was \ComparisonOverallBaselineModelCallsSD{} for the baseline and \ComparisonOverallVariantModelCallsSD{} for the variant. For SQL Query Repair, the average within-case input-token standard deviation was \ComparisonSqlQueryRepairBaselineInputSD{} for the baseline and \ComparisonSqlQueryRepairVariantInputSD{} for the variant. Runtime and resource comparisons for SQL should therefore be read alongside the repeat variation.
+
+\section*{8. Experimental Results}
+The variant used fewer mean model calls on \ComparisonOverallFewerModelCallsCases{} of the \ComparisonOverallCases{} matched cases and fewer mean input tokens on \ComparisonOverallFewerInputCases{}. The table gives both arms' results and repeat variation for each task.
+
+\input{comparison.tex}
+
+\paragraph{JSON Schema Migration.}
+Mean model calls fell from \ComparisonJsonSchemaMigrationBaselineModelCalls{} to \ComparisonJsonSchemaMigrationVariantModelCalls{} and mean input from \ComparisonJsonSchemaMigrationBaselineInput{} to \ComparisonJsonSchemaMigrationVariantInput{} tokens. Each arm passed \ComparisonJsonSchemaMigrationBaselineRight{} of \ComparisonJsonSchemaMigrationBaselineRuns{} runs. Both had a runner error on the JSON Lines case containing a Unicode line separator. The recorded Codex rollout contained valid line-delimited JSON when split at newline delimiters. The runner treated the embedded separator as a line boundary, producing the parsing error.
+
+\paragraph{Dependency Ordering.}
+Both arms passed every run. Mean model calls fell from \ComparisonDependencyOrderingBaselineModelCalls{} to \ComparisonDependencyOrderingVariantModelCalls{} and mean input from \ComparisonDependencyOrderingBaselineInput{} to \ComparisonDependencyOrderingVariantInput{} tokens. The task's short graph analysis leaves initial file inspection as a substantial part of the interaction.
+
+\paragraph{Log Failure Detection.}
+Both arms passed every run. Mean model calls fell from \ComparisonLogFailureDetectionBaselineModelCalls{} to \ComparisonLogFailureDetectionVariantModelCalls{} and mean input from \ComparisonLogFailureDetectionBaselineInput{} to \ComparisonLogFailureDetectionVariantInput{} tokens. The task includes single and rotated logs, so the overall reduction reflects a mix of workspace layouts.
+
+\paragraph{SQL Query Repair.}
+Both arms passed every run. Mean model calls rose from \ComparisonSqlQueryRepairBaselineModelCalls{} to \ComparisonSqlQueryRepairVariantModelCalls{} and mean input rose from \ComparisonSqlQueryRepairBaselineInput{} to \ComparisonSqlQueryRepairVariantInput{} tokens. The cashbook case had the largest input totals in both arms, with long sequences of query attempts and tool results. These later turns were substantially larger under the variant. Its SQL runs cost \$\ComparisonSqlQueryRepairVariantCost{} against \$\ComparisonSqlQueryRepairBaselineCost{} for Codex, outweighing savings on the shorter tasks.
+
+\paragraph{Invoice Reconciliation.}
+Both arms passed every run. Mean model calls fell from \ComparisonInvoiceReconciliationBaselineModelCalls{} to \ComparisonInvoiceReconciliationVariantModelCalls{} and mean input from \ComparisonInvoiceReconciliationBaselineInput{} to \ComparisonInvoiceReconciliationVariantInput{} tokens. The change here is smaller in absolute input tokens than for schema migration.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Verifier success, mean model calls, and mean input tokens for the two Codex configurations on DeepSeek.}
+\end{figure}
+
+\section*{9. Conclusion}
+The instruction changed how Codex inspected the workspace and reduced mean model calls with the same observed verifier success. The prediction about total input held on the shorter tasks. The SQL workload reversed it for the suite as a whole and raised the variant's provider charges. Batching is therefore an observed improvement to setup efficiency on these cases. Its effect on end-to-end cost depends on how much work follows the initial inspection.
+
+\end{document}

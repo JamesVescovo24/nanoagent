@@ -46,6 +46,13 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # Darkbloom standard (fp4), from the OpenRouter model's endpoints on 2026-12-11.
+  openai/gpt-oss-20b:
+    provider: darkbloom
+    max_output_tokens: 117964
+    context_window: 131072
+    input_modalities: [text]
+    prices > run.Prices: {input: 0.017, cached_input: 0.0085, cache_write: 0.017, output: 0.085}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.

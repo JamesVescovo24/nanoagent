@@ -1,0 +1,11 @@
+_ > make_numbers.ReportConfig:
+
+tasks: [json-schema-migration, dependency-ordering, log-failure-detection, sql-query-repair, invoice-reconciliation]
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-20b]
+harnesses: [claude, codex, hermes, pi, dsh]
+# Set this to the latest start among the completed Task 0 runs before starting the comparison.
+task0_last_start: '20261211T163242034416'
+
+comparison_model: deepseek/deepseek-v4.1-flash-1017
+comparison_harnesses: [codex, codex-batched-inspection]
+comparison_repeats: 3
